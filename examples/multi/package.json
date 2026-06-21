@@ -1,0 +1,14 @@
+{
+  "name": "@thirdlayer/example-multi",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "demo": "tsx ../../scripts/deploy.ts project.ts --run"
+  },
+  "dependencies": {
+    "@thirdlayer/client": "*",
+    "@thirdlayer/sdk": "*",
+    "@thirdlayer/server": "*"
+  }
+}

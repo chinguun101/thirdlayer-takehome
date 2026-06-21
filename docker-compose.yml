@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: thirdlayer-postgres
+    environment:
+      POSTGRES_USER: thirdlayer
+      POSTGRES_PASSWORD: thirdlayer
+      POSTGRES_DB: thirdlayer
+    ports:
+      # Defaults to 5432; override with POSTGRES_PORT in .env if 5432 is taken locally.
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - ./.pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thirdlayer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

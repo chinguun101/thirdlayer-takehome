@@ -1,0 +1,9 @@
+{
+  "//": "Build solution: emits dist/ per package in dependency order via project references.",
+  "files": [],
+  "references": [
+    { "path": "packages/sdk" },
+    { "path": "packages/client" },
+    { "path": "packages/server" }
+  ]
+}

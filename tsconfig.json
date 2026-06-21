@@ -1,0 +1,15 @@
+{
+  "//": "Editor + `npm run typecheck` view: resolves @thirdlayer/* to source so the whole repo (packages + examples) type-checks without a build. `npm run build` uses tsconfig.build.json instead.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "baseUrl": ".",
+    "paths": {
+      "@thirdlayer/sdk": ["packages/sdk/src/index.ts"],
+      "@thirdlayer/client": ["packages/client/src/index.ts"],
+      "@thirdlayer/server": ["packages/server/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*", "examples/**/*", "scripts/**/*", "vitest.config.ts"]
+}
